@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Formation EGEE - Recherche de Stage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .school-info {
+            background: #f8f9fa;
+            border-left: 5px solid #007bff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .school-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .school-info p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .formation-details {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .formation-details h2 {
+            color: #1565c0;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .timeline-badge {
+            background: #007bff;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+            white-space: nowrap;
+        }
+        
+        .timeline-content ul {
+            margin-left: 20px;
+        }
+        
+        .timeline-content li {
+            margin: 8px 0;
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .form-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input[type="text"]:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .participation-options {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .radio-option:hover {
+            border-color: #007bff;
+            background: #f8f9fa;
+        }
+        
+        .radio-option.selected {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .radio-option input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        
+        .radio-option label {
+            cursor: pointer;
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        .submit-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border-radius: 10px;
+        }
+        
+        .submit-btn {
+            background: white;
+            color: #28a745;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .signature-area {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border-left: 5px solid #ffc107;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .timeline-badge {
+                margin-bottom: 10px;
+            }
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Formation EGEE</h1>
+            <p>Préparation à la recherche de stage</p>
+        </div>
+        
+        <div class="content">
+            <div class="school-info">
+                <h3>🏫 LGT Etienne Mimard</h3>
+                <p><strong>Directeur Délégué aux Formations Technologiques et Professionnelles :</strong> M. Darpheuille</p>
+                <p><strong>Adresse :</strong> 32, rue Etienne Mimard - 42021 Saint Etienne</p>
+                <p><strong>Téléphone :</strong> 04 77 49 59 20 | <strong>Direct :</strong> 04 77 49 59 25</p>
+            </div>
+            
+            <div class="formation-details">
+                <h2>🎯 Programme de formation</h2>
+                <p style="margin-bottom: 20px; font-style: italic;">Des conseillers EGEE seront à votre disposition pour vous accompagner dans votre préparation à la recherche de stage.</p>
+                
+                <div class="timeline-item">
+                    <div class="timeline-badge">2h</div>
+                    <div class="timeline-content">
+                        <h4>Phase de préparation</h4>
+                        <ul>
+                            <li>Comprendre les enjeux et critères d'un recrutement en entreprise</li>
+                            <li>Découvrir et analyser les méthodes de sélection utilisées</li>
+                            <li>Apprendre à rédiger efficacement une lettre de motivation et un CV</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-badge">45 min</div>
+                    <div class="timeline-content">
+                        <h4>Simulation d'entretien</h4>
+                        <ul>
+                            <li>Mettre toutes les chances de votre côté pour réussir un entretien de stage ou d'embauche</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h3>📝 Formulaire d'inscription</h3>
+                <form id="inscriptionForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom *</label>
+                            <input type="text" id="nom" name="nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prenom">Prénom *</label>
+                            <input type="text" id="prenom" name="prenom" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="classe">Classe *</label>
+                        <input type="text" id="classe" name="classe" placeholder="Ex: Terminale STI2D, BTS SIO..." required>
+                    </div>
+                    
+                    <div class="participation-options">
+                        <h4 style="margin-bottom: 15px;">Participation à la formation EGEE</h4>
+                        <div class="radio-group">
+                            <div class="radio-option" onclick="selectOption(this)">
+                                <input type="radio" id="participe_oui" name="participation" value="oui" required>
+                                <label for="participe_oui">✅ Je participerai à la formation EGEE</label>
+                            </div>
+                            <div class="radio-option" onclick="selectOption(this)">
+                                <input type="radio" id="participe_non" name="participation" value="non" required>
+                                <label for="participe_non">❌ Je ne participerai pas à la formation EGEE</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="signature-area">
+                        <p><strong>⚠️ Important :</strong> Ce formulaire doit être imprimé, signé et remis à votre établissement.</p>
+                        <p style="margin-top: 10px;"><strong>Signature de l'élève :</strong></p>
+                        <div style="height: 60px; border-bottom: 1px solid #ccc; margin-top: 10px;"></div>
+                    </div>
+                    
+                    <div class="submit-section">
+                        <button type="button" class="submit-btn" onclick="generatePDF()">
+                            📄 Générer le formulaire PDF
+                        </button>
+                        <p style="color: white; margin-top: 15px; font-style: italic;">
+                            Nous vous remercions par avance de votre implication dans cette démarche formatrice et utile pour votre avenir professionnel.
+                        </p>
+                    </div>
+                </form>
+                
+                <div class="success-message" id="successMessage">
+                    ✅ Formulaire complété ! Vous pouvez maintenant l'imprimer et le signer.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function selectOption(element) {
+            // Remove selected class from all options
+            document.querySelectorAll('.radio-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            element.classList.add('selected');
+            
+            // Check the radio button
+            element.querySelector('input[type="radio"]').checked = true;
+        }
+        
+        function generatePDF() {
+            const form = document.getElementById('inscriptionForm');
+            const nom = document.getElementById('nom').value;
+            const prenom = document.getElementById('prenom').value;
+            const classe = document.getElementById('classe').value;
+            const participation = document.querySelector('input[name="participation"]:checked');
+            
+            if (!nom || !prenom || !classe || !participation) {
+                alert('⚠️ Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            
+            // Simulate PDF generation
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+            
+            // In a real application, you would generate and download a PDF here
+            setTimeout(() => {
+                alert(`📄 Formulaire généré pour ${prenom} ${nom}\nClasse: ${classe}\nParticipation: ${participation.value === 'oui' ? 'Oui' : 'Non'}\n\nVeuillez imprimer ce formulaire et le faire signer.`);
+            }, 1000);
+        }
+        
+        // Add smooth animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const formGroups = document.querySelectorAll('.form-group, .timeline-item, .school-info');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+            
+            formGroups.forEach(group => {
+                group.style.opacity = '0';
+                group.style.transform = 'translateY(20px)';
+                group.style.transition = 'all 0.6s ease';
+                observer.observe(group);
+            });
+        });
+    </script>
+</body>
+</html>
